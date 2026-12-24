@@ -5,6 +5,22 @@
 - Says that the downloads open soon while no release is public yet, instead of
   opening an empty page
 
+## 0.7.2
+
+Clearer clips in the timeline, and easier editing in the preview.
+
+- Fixed: on some Macs a clip in the timeline was only colored behind its name,
+  so its real end was hard to see
+- Moving, resizing or turning a clip with motion in the preview works, and
+  the motion stays. Before, moving could do nothing, and resizing removed the
+  motion of the size
+- Pointing at a clip in the preview outlines it. A click selects it there and in
+  the timeline
+- With several clips selected, the ones on screen are outlined; if only one is
+  on screen, it has its handles
+- Fixed: at the very end of the video, and with the Masks tab open for a clip
+  without masks, clips in the preview could not be selected
+
 ## 0.7.1
 
 Fixes importing on Macs.
