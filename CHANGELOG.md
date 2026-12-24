@@ -5,6 +5,20 @@
 - Says that the downloads open soon while no release is public yet, instead of
   opening an empty page
 
+## 0.7.3
+
+Updates inside the app.
+
+- When a new version is out, an Update button appears at the top. It shows what
+  is new, downloads it, puts it in place and restarts OpenEdit. The open
+  project is saved first
+- Check for updates is at the bottom of the projects page and in the project
+  menu
+- On Android, and on Linux when installed from the .deb or .rpm file, the button
+  opens the download instead
+- The app asks GitHub for the newest version when it starts. Nothing about you or
+  your projects is sent, and without internet everything works as before
+
 ## 0.7.2
 
 Clearer clips in the timeline, and easier editing in the preview.
