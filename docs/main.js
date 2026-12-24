@@ -25,6 +25,7 @@ for (const button of document.querySelectorAll("[data-os]"))
 	button.classList.toggle("primary", button.dataset.os === system);
 
 let version = "";
+let downloads = 0;
 const english = {};
 for (const node of document.querySelectorAll("[data-i18n]"))
 	english[node.dataset.i18n] = node.textContent;
@@ -36,8 +37,25 @@ function setLanguage({ language }) {
 	for (const node of document.querySelectorAll("[data-i18n]"))
 		node.textContent = text[node.dataset.i18n];
 	document.querySelector("#version").textContent = version && `${text.version} ${version}`;
+	const counter = document.querySelector("#downloads");
+	counter.hidden = downloads === 0;
+	counter.querySelector("span").textContent = countDownloads({ language });
 	for (const button of document.querySelectorAll("[data-lang]"))
 		button.setAttribute("aria-pressed", button.dataset.lang === language);
+}
+
+/** "1,234 downloads" with the word that the language wants for that number. */
+function countDownloads({ language }) {
+	const words = {
+		en: { one: "download", other: "downloads" },
+		fr: { one: "téléchargement", many: "de téléchargements", other: "téléchargements" },
+		ar: { one: "تنزيل", two: "تنزيلان", few: "تنزيلات", many: "تنزيلًا", other: "تنزيل" },
+	}[language];
+	const word = words[new Intl.PluralRules(language).select(downloads)] ?? words.other;
+	// Arabic says one and two with the word alone.
+	if (language === "ar" && downloads <= 2) return downloads === 1 ? "تنزيل واحد" : word;
+	const locale = language === "ar" ? "ar-u-nu-latn" : language;
+	return `${new Intl.NumberFormat(locale).format(downloads)} ${word}`;
 }
 
 let saved = null;
@@ -103,9 +121,14 @@ if (window.OPENEDIT_DONATE) {
 }
 
 // Without this answer every button still opens the releases page.
-fetch(`https://api.github.com/repos/${repo}/releases/latest`)
-	.then((response) => (response.ok ? response.json() : null))
-	.then((release) => {
+// GitHub counts the downloads of every file, so the total needs no tracking here.
+fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`)
+	.then((response) => (response.ok ? response.json() : []))
+	.then((all) => {
+		downloads = all
+			.flatMap(({ assets }) => assets)
+			.reduce((sum, asset) => sum + asset.download_count, 0);
+		const release = all.find(({ draft, prerelease }) => !draft && !prerelease);
 		if (!release) return;
 		for (const link of document.querySelectorAll("[data-file]")) {
 			const asset = release.assets.find(({ name }) =>

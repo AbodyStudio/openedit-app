@@ -1,5 +1,9 @@
 # Changelog
 
+## Website 0.6.2
+
+- Shows how often OpenEdit was downloaded, all versions and systems together
+
 ## Website 0.6.1
 
 - Downloads come from the public page, github.com/AbodyStudio/openedit-app
