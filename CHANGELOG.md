@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.7.0
+
+Green screen and background removal.
+
+- Cut out, a new tab for videos and pictures, takes the background away. Put
+  another video or picture on a track below to fill it
+- Remove background finds people by itself, with hair, and needs no green
+  screen. It can also keep the background and clear the people. Objects and
+  animals are often missed
+- Green screen clears green, blue or any other even color. The app finds the
+  color, or click it in the picture. Softness, edge and color spill can be
+  adjusted
+- Both work offline, on your device. Nothing is uploaded
+- On a device without a fast graphics card the edges look rougher while the
+  video plays, and the export takes longer with the Fine quality. The Fast
+  quality is quicker
+- Claude and Codex can do it too, now with 35 tools. When they add a clip where
+  the main track is taken, it goes on a track above instead of on top of the
+  other clip
+- Fixed: the Android app could not save exported videos
+- Fixed: after jumping to another time or speeding a clip up, the preview and
+  the exported video could show an older frame of the clip
+- Fixed: the preview could show the frame just before the right one
+
 ## Website 0.6.2
 
 - Shows how often OpenEdit was downloaded, all versions and systems together

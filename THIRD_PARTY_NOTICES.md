@@ -49,6 +49,15 @@ icons (CC BY 4.0, https://fontawesome.com/license/free). Brand icons are
 trademarks of their owners; showing one does not mean its owner endorses the
 video or OpenEdit.
 
+## Background removal
+
+The app includes two models that find people in a picture, both under the Apache
+License 2.0 (the text is in `models/LICENSE.txt` inside the app): MODNet by
+Zhanghan Ke and others (https://github.com/ZHKKKe/MODNet), and MediaPipe Selfie
+Segmentation by Google (https://github.com/google-ai-edge/mediapipe). Both were
+converted to ONNX and packed with half-precision weights. They run with tract
+(MIT License or Apache License 2.0) or ONNX Runtime (MIT License).
+
 ## Speech recognition
 
 Captions use Transformers.js (Apache License 2.0) and ONNX Runtime (MIT

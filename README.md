@@ -15,6 +15,8 @@ Mac, Windows, Linux and Android. Works offline, no account, no watermark.</p>
   project, and watch the timeline change
 - **Cut to the beat:** the app marks the beats of your music. Clips snap to
   them, and one click fits all cuts to the beat
+- **Remove the background:** the app finds the people in your video and clears
+  the rest, on your device. Green and blue screens work too
 - **Edit by words:** every spoken word sits above the sound on the timeline.
   Delete words and the video is cut to match; um and uh are marked for you
 - **Everything by hand too:** 123 templates, 46 effects, color grading, an audio
