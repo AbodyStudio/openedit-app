@@ -1,0 +1,166 @@
+# Changelog
+
+## Website 0.6.1
+
+- Downloads come from the public page, github.com/AbodyStudio/openedit-app
+
+## 0.6.0
+
+Cut to the beat.
+
+- Find beats, behind the drum button above the timeline, listens to your music
+  and marks every beat on it. The first beat of each bar is bigger. It happens
+  on your device and takes a few seconds
+- Clips snap to the beats while you move or trim them, and so does the playhead
+- Fit the cuts: move every cut to the nearest beat, or give each clip one, two,
+  four or eight beats. Titles and stickers move with their clip, the music and a
+  voice-over stay, and one undo brings it all back
+- Show every beat, every second one or only the bars. If the app picked the
+  wrong strong beat, correct it with one click
+- Press B while the music plays to tap your own beats, or to remove one
+- Claude and Codex can find the beats and fit the cuts too, now with 34 tools
+- Fixed: the sound of MP4 exports was about one frame late
+- Fixed: on Linux the sound in exported files had wrong time stamps, which could
+  make it stutter in some players
+- Fixed: the Linux app refused MP3 files of a few minutes
+
+## Website 0.5.2
+
+- New screenshots with a full timeline: clips with their sound waves, b-roll,
+  titles, captions, stickers and music, on the computer and on the phone
+
+## Website 0.5.1
+
+- Realistic phones: metal frame, side buttons, camera, glass and a status bar,
+  drawn in CSS so the screens stay sharp
+
+## 0.5.0
+
+Edit a video by its words.
+
+- Find words writes every spoken word on the timeline, above the sound. Click a
+  word to go to it, select words and press Delete to cut them from every track.
+  One undo brings them back. It all happens on your device
+- The same words as a text in Captions, Words, on desktop and phone
+- Um and uh are crossed out in red. Select them all with one click, check them,
+  then cut. The speech model leaves some out itself, so a few can be missed
+- Music plays on across the cuts instead of being chopped up
+- Versions, in the project menu: go back to how the project was minutes, hours
+  or days ago. The present state is kept too
+- Volume points on the timeline: double-click the volume line of a clip, then
+  drag the points up and down
+- Video clips show their own sound on the timeline
+- Ten full Reels templates: history, cinema, kinetic type, travel, fashion,
+  sport, architecture, food, founder story and product launch
+- Captions follow the real time of every word
+- Your AI can ask for the time of every word
+- Fixed: "Auto detect" always took the speech for English
+- Fixed: long recordings lost some sentences in the captions
+- Fixed: the Medium speech model could not be downloaded
+- Fixed: Undo after opening another project could bring back the clips of the
+  project before it
+- Website: download buttons for every system at the top
+
+## 0.4.1
+
+- Donate buttons are on, in the app and on the website
+- On phones the projects page has a Donate button too
+
+## 0.4.0
+
+OpenEdit on Android phones.
+
+- A phone layout: preview on top, timeline below, and every tool one tap away.
+  It also works sideways, and in any narrow window
+- Touch editing: swipe to scroll, pinch to zoom the timeline, drag the ends of a
+  clip to trim it, hold a clip to move it
+- Animate, Color and Audio mix fit a phone screen
+- Exports go to the phone's Movies folder, with a Share button
+- The timeline no longer starts zoomed in too far on new projects
+- Timeline clips are colored by kind: text amber, elements purple, sound blue
+- Fixed: opening Effects or Transitions could replace the main preview with a
+  sample picture on devices without WebGPU
+- New website in English, French and Arabic, with a trailer
+
+
+## 0.3.1
+
+- 12 film-style openers, each with its own layout, font and motion: epic
+  trailer, dark luxury, sci-fi portal, sports, boarding pass, documentary,
+  fashion cover, product, horror, wedding, urban and minimal
+- They replace the single trailer opener from content pack 4
+
+## 0.3.0
+
+The Animate workspace: draw animations frame by frame.
+
+- Pen, pencil, marker, airbrush, eraser, bucket fill, lines, rectangles and
+  ellipses. Pen tablets control the thickness
+- Onion skin for up to three drawings before and after
+- Start, clone, hold, reorder and delete drawings in a frame grid
+- Layers that can be cloned, merged, hidden, locked and blended, and masked by
+  the layer below
+- All 46 effects on any layer
+- Lasso and box selection to move, resize, turn, flip, clone or erase paint, on
+  one drawing or on every drawing of the layer
+- The edited video shows underneath, for tracing over it
+- Animations are timeline clips: trim, split, loop, keyframe and export them
+- Claude and Codex can draw and change animations with three new tools
+- The editor's top bar fits on narrow windows
+
+## 0.2.2
+
+- 8 more looks, including halation, day for night and golden hour
+- A film trailer opener
+
+## 0.2.1
+
+- 38 looks in the Effects panel: several effects combined, added in one click
+- 35 more templates, 56 more shapes, 15 text styles, 11 filters and 12 ready-made
+  animations. The library now holds 101 templates and 112 shapes
+- Donate buttons on the projects page, in the editor, in the welcome window and
+  after an export, and on the landing page
+- The landing page is set up for openedits.app
+
+## 0.2.0
+
+A built-in library, all of it original and available offline.
+
+- 66 templates: full videos, openers, titles, lower thirds, social, promo,
+  Arabic, endings and animated stickers. They fit wide, square and tall videos,
+  and every part stays editable
+- Elements panel with 56 shapes and more than 2,000 icons, in any colour, plus flags
+- 45 sound effects and 10 music loops
+- 46 effects, many of them moving, 41 colour filters and 37 transitions, each with a preview
+- Motion panel with 24 ready-made animations
+- 57 text styles, 15 more fonts, and text that types itself or follows the spoken word
+- Claude and Codex can use all of it, through 29 tools
+
+Changed:
+
+- Shapes are drawn sharper, and rounded corners stay round on wide panels
+- The panel layout starts over once, to make room for the new panels
+- The online sound search, which did not work in the desktop app, is gone
+
+Fixed:
+
+- Adding an effect as an adjustment layer broke the preview and the export
+
+## 0.1.0
+
+First version of OpenEdit.
+
+- Connect Claude desktop, Claude Code or Codex and let it edit the open project,
+  with 25 tools for importing, cutting, captions, titles, shapes, effects,
+  transitions, animation, checking frames and exporting
+- Add Higgsfield to Claude Code or Codex from the app
+- Pause AI control at any time; undo AI edits like your own
+- Arabic text and captions with the correct direction, in Cairo
+- Cairo, Inter and the speech engine ship with the app
+- Exports go to Downloads, OpenEdit Exports
+
+Fixed from the project this is based on:
+
+- 1080p projects could show and export a tiny magnified part of the picture
+- Settings changed while the project was saving were lost
+- Splitting a clip repeated its transition at the cut

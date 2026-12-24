@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenEdit: the video editor your own AI can use</title>
+<meta name="description" content="A free video editor for Mac, Windows, Linux and Android. Works offline, and your own Claude or Codex can edit your project for you.">
+<meta name="author" content="AbodyStudio Limited">
+<link rel="canonical" href="https://openedits.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://openedits.app/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="OpenEdit">
+<meta property="og:description" content="A video editor that works offline, and that your own Claude or Codex can control.">
+<meta property="og:image" content="https://openedits.app/assets/share.jpg">
+<link rel="icon" href="assets/icon.svg">
+<link rel="stylesheet" href="assets/vendor/fontawesome/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<script src="config.js" defer></script>
+<script src="i18n.js" defer></script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+<header><div class="wrap">
+<a class="brand" href="#top"><img src="assets/icon.svg" alt="" width="32" height="32">OpenEdit</a>
+<nav><a href="#ask" data-i18n="nav.ask">Ask your AI</a><a href="#editor" data-i18n="nav.editor">The editor</a><a href="#phone" data-i18n="nav.phone">Phone</a><a href="#faq" data-i18n="nav.faq">FAQ</a></nav>
+<div class="tools"><div class="langs"><button data-lang="en">EN</button><button data-lang="fr">FR</button><button data-lang="ar" lang="ar">العربية</button></div>
+<a class="icon-link" data-donate hidden aria-label="Donate"><i class="fa-solid fa-heart" aria-hidden="true"></i></a><a class="btn primary small" href="#download" data-i18n="nav.download">Download</a></div>
+</div></header>
+<main id="main">
+<section class="hero" id="top"><div class="wrap">
+<a class="badge" href="#editor"><b data-i18n="hero.new">New</b><span data-i18n="hero.badge">Cut to the beat of your music</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+<h1 data-i18n="hero.title">The free video editor your own AI can use</h1>
+<p class="lead" data-i18n="hero.lead">Cut, caption, animate and grade it yourself, or tell the Claude or Codex plan you already have what you want and watch the timeline change. It works offline too.</p>
+<div class="cta oses">
+<a class="btn os" data-file="windows" data-os="Windows" href="#download"><i class="fa-brands fa-windows" aria-hidden="true"></i><span><b>Windows</b><small data-i18n="dl.windows">64-bit installer</small></span></a>
+<a class="btn os" data-file="mac-arm" data-os="Mac" href="#download"><i class="fa-brands fa-apple" aria-hidden="true"></i><span><b>Mac</b><small data-i18n="dl.mac-arm">Apple silicon</small></span></a>
+<a class="btn os" data-file="linux-deb" data-os="Linux" href="#download"><i class="fa-brands fa-linux" aria-hidden="true"></i><span><b>Linux</b><small data-i18n="dl.linux-deb">Debian and Ubuntu</small></span></a>
+<a class="btn os" data-file="android" data-os="Android" href="#download"><i class="fa-brands fa-android" aria-hidden="true"></i><span><b>Android</b><small data-i18n="dl.android">Android 10 or newer</small></span></a></div>
+<p class="fine"><span data-i18n="hero.fine">Free. No account and no watermark.</span> <span id="version"></span></p>
+<p class="fine more"><a data-file="mac-intel" href="#download" data-i18n="hero.intel">Intel Mac</a><a data-file="linux-appimage" href="#download" data-i18n="hero.appimage">Other Linux (AppImage)</a><a data-donate hidden><i class="fa-solid fa-heart" aria-hidden="true"></i><span data-i18n="donate">Donate</span></a></p>
+<figure class="trailer"><video id="trailer" muted playsinline preload="metadata" poster="assets/video/openedit-trailer-poster.jpg" aria-label="OpenEdit trailer"><source src="assets/video/openedit-trailer.mp4" type="video/mp4"></video>
+<button type="button" id="trailer-play"><i class="fa-solid fa-play" aria-hidden="true"></i><span><b data-i18n="hero.watch">Watch the trailer</b><small data-i18n="hero.watchSub">With sound, 47 seconds</small></span></button>
+<button type="button" id="trailer-sound" hidden><i class="fa-solid fa-volume-xmark" aria-hidden="true"></i><span data-i18n="hero.sound">Turn on sound</span></button></figure>
+</div>
+<div class="wrap with"><span data-i18n="with.title">Works with</span><ul>
+<li><b>Claude</b><small data-i18n="with.claude">your Claude plan</small></li><li><b>Codex</b><small data-i18n="with.codex">your ChatGPT plan</small></li><li><b>Higgsfield</b><small data-i18n="with.higgs">your own credits</small></li><li><b data-i18n="with.none">No AI at all</b><small data-i18n="with.noneSub">everything by hand, offline</small></li></ul></div></section>
+
+<section class="band" id="ask"><div class="wrap">
+<div class="head"><h2 data-i18n="ask.title">Say what you want. Watch it happen.</h2><p data-i18n="ask.lead">Connect once, then ask in your own words. Every change lands on a normal timeline, so you can adjust it or undo it.</p></div>
+<div class="cards">
+<article class="card"><i class="fa-solid fa-scissors" aria-hidden="true"></i><h3 data-i18n="a1.t">Cut</h3><p data-i18n="a1.p">Finds the pauses, trims the clips and puts them in order.</p><ul class="asks"><li data-i18n="a1.e1">Remove the silences and every um</li><li data-i18n="a1.e2">Keep only the best 30 seconds</li></ul></article>
+<article class="card"><i class="fa-solid fa-closed-captioning" aria-hidden="true"></i><h3 data-i18n="a2.t">Caption</h3><p data-i18n="a2.p">Turns speech into timed captions, recognised on your own computer.</p><ul class="asks"><li data-i18n="a2.e1">Add captions, four words at a time</li><li data-i18n="a2.e2">Translate the captions into Arabic</li></ul></article>
+<article class="card"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i><h3 data-i18n="a3.t">Style</h3><p data-i18n="a3.p">Adds templates, titles, effects, transitions and sound.</p><ul class="asks"><li data-i18n="a3.e1">Open with a film title</li><li data-i18n="a3.e2">Make it feel like an old camera</li></ul></article>
+<article class="card"><i class="fa-solid fa-crop-simple" aria-hidden="true"></i><h3 data-i18n="a4.t">Resize</h3><p data-i18n="a4.p">Makes a version for every platform from one project.</p><ul class="asks"><li data-i18n="a4.e1">Make a vertical version for Reels</li></ul></article>
+<article class="card"><i class="fa-solid fa-pen-nib" aria-hidden="true"></i><h3 data-i18n="a5.t">Animate</h3><p data-i18n="a5.p">Draws frame by frame, or moves anything with keyframes.</p><ul class="asks"><li data-i18n="a5.e1">Draw my title by hand over the opening</li></ul></article>
+<article class="card"><i class="fa-solid fa-film" aria-hidden="true"></i><h3 data-i18n="a6.t">Generate</h3><p data-i18n="a6.p">Uses your own Higgsfield account to create a missing shot and places it.</p><ul class="asks"><li data-i18n="a6.e1">Generate a sunset shot for the ending</li></ul></article>
+</div></div></section>
+
+<section class="band alt" id="editor"><div class="wrap">
+<div class="head"><h2 data-i18n="ed.title">A full editor when you want your hands on it</h2><p data-i18n="ed.lead">Every spoken word sits above the sound: delete words and the video is cut to match. The beats of your music are marked, and clips snap to them. Real screens from the app, with a real project open.</p></div>
+<div class="tabs" role="tablist"><button role="tab" data-shot="edit" aria-selected="true" data-i18n="ed.edit">Timeline</button><button role="tab" data-shot="templates" aria-selected="false" data-i18n="ed.templates">Templates</button><button role="tab" data-shot="effects" aria-selected="false" data-i18n="ed.effects">Effects</button><button role="tab" data-shot="color" aria-selected="false" data-i18n="ed.color">Color</button><button role="tab" data-shot="audio" aria-selected="false" data-i18n="ed.audio">Audio</button></div>
+<img class="shot" id="shot" src="assets/edit-view.webp" width="2000" height="1250" loading="lazy" alt="OpenEdit with a road film on the timeline: titles, captions, stickers, clips and sound">
+<ul class="facts"><li><b>123</b><span data-i18n="ed.f1">templates</span></li><li><b>46</b><span data-i18n="ed.f2">effects</span></li><li><b>2,000</b><span data-i18n="ed.f3">icons and shapes</span></li><li><b>55</b><span data-i18n="ed.f4">sounds and music loops</span></li></ul>
+</div></section>
+
+<section class="band" id="phone"><div class="wrap split">
+<div><h2 data-i18n="ph.title">The same editor, made for thumbs</h2><p class="lead" data-i18n="ph.lead">On Android you get the preview on top, the timeline below and every tool one tap away. Pinch to zoom, hold a clip to move it, drag its ends to trim. Exports go to your Movies folder.</p><p class="fine" data-i18n="ph.note">Connecting Claude or Codex needs the computer app.</p></div>
+<div class="phones" dir="ltr"><div class="ph ph-front"><i class="ph-key vol" aria-hidden="true"></i><i class="ph-key pow" aria-hidden="true"></i><div class="ph-body"><div class="ph-glass"><div class="ph-screen"><div class="ph-bar" aria-hidden="true"><b>10:24</b><span><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-three-quarters"></i></span></div><img src="assets/phone-ride.webp" width="720" height="1559" loading="lazy" alt="A vertical video on the phone timeline"><div class="ph-home" aria-hidden="true"></div></div><i class="ph-cam" aria-hidden="true"></i></div></div></div><div class="ph ph-rear"><i class="ph-key vol" aria-hidden="true"></i><i class="ph-key pow" aria-hidden="true"></i><div class="ph-body"><div class="ph-glass"><div class="ph-screen"><div class="ph-bar" aria-hidden="true"><b>10:24</b><span><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-three-quarters"></i></span></div><img src="assets/phone-templates.webp" width="720" height="1559" loading="lazy" alt="Choosing a template on the phone"><div class="ph-home" aria-hidden="true"></div></div><i class="ph-cam" aria-hidden="true"></i></div></div></div></div>
+</div></section>
+
+<section class="band alt" id="arabic"><div class="wrap split">
+<div><h2 data-i18n="ar.title">Arabic that reads the way it should</h2><p class="lead" data-i18n="ar.lead">Joined letters, right-to-left captions and Arabic templates, with the Cairo font built in.</p></div>
+<p class="arabic" lang="ar" dir="rtl">احكِ قصتك<br>بلغتك</p>
+</div></section>
+
+<section class="band" id="download"><div class="wrap">
+<div class="head"><h2 data-i18n="dl.title">Download OpenEdit</h2></div>
+<div class="downloads">
+<div><h3><i class="fa-brands fa-windows" aria-hidden="true"></i>Windows</h3><a data-file="windows" href="#download"><span data-i18n="dl.windows">64-bit installer</span><small>.exe</small></a></div>
+<div><h3><i class="fa-brands fa-apple" aria-hidden="true"></i>Mac</h3><a data-file="mac-arm" href="#download"><span data-i18n="dl.mac-arm">Apple silicon</span><small>.dmg</small></a><a data-file="mac-intel" href="#download"><span data-i18n="dl.mac-intel">Intel</span><small>.dmg</small></a></div>
+<div><h3><i class="fa-brands fa-linux" aria-hidden="true"></i>Linux</h3><a data-file="linux-deb" href="#download"><span data-i18n="dl.linux-deb">Debian and Ubuntu</span><small>.deb</small></a><a data-file="linux-appimage" href="#download"><span data-i18n="dl.linux-appimage">AppImage</span><small>.AppImage</small></a></div>
+<div><h3><i class="fa-brands fa-android" aria-hidden="true"></i>Android</h3><a data-file="android" href="#download"><span data-i18n="dl.android">Android 10 or newer</span><small>.apk</small></a></div>
+</div>
+<p class="support" data-donate-block hidden><span data-i18n="dl.support">OpenEdit is free. If it saves you time, you can help pay for its development.</span><a class="btn primary" data-donate><i class="fa-solid fa-heart" aria-hidden="true"></i><span data-i18n="donate">Donate</span></a></p>
+<p class="fine" data-i18n="dl.note">This is an early version and the installers are not signed yet, so your system may ask you to confirm the first time you open it.</p>
+</div></section>
+
+<section class="band alt" id="faq"><div class="wrap narrow"><h2 data-i18n="faq.title">Questions</h2>
+<details><summary data-i18n="q1">Is it really free?</summary><p data-i18n="r1">Yes. There is no paid version, no account and no watermark on your exports.</p></details><details><summary data-i18n="q2">Do I need an AI plan?</summary><p data-i18n="r2">No. The editor is complete without one. If you already have Claude or Codex, you can connect it and ask for edits in your own words.</p></details><details><summary data-i18n="q3">Who sees my videos?</summary><p data-i18n="r3">Your projects stay on your device. If you connect an AI, it receives only what it asks for to do the work, such as the transcript, project details and still frames.</p></details><details><summary data-i18n="q4">Does it work without internet?</summary><p data-i18n="r4">Editing, templates, effects, sounds and export do. Asking an AI needs internet, and so does the first download of the captions model.</p></details><details><summary data-i18n="q5">What about iPhone?</summary><p data-i18n="r5">Not yet. Android, Mac, Windows and Linux come first.</p></details>
+</div></section>
+</main>
+<footer><div class="wrap">
+<span><span data-i18n="ft.by">Made by</span> <a href="https://abodystudio.com/">AbodyStudio Limited</a></span>
+<a data-donate hidden><i class="fa-solid fa-heart" aria-hidden="true"></i><span data-i18n="donate">Donate</span></a>
+<a href="mailto:Support@abodystudio.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i>Support@abodystudio.com</a>
+<a href="https://wa.me/212663033383" dir="ltr"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>+212663033383</a>
+<small data-i18n="ft.clips">Sample footage in the trailer and screenshots: Mixkit.</small>
+</div></footer>
+</body>
+</html>
