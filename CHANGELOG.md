@@ -5,6 +5,11 @@
 - Says that the downloads open soon while no release is public yet, instead of
   opening an empty page
 
+## 0.7.5
+
+- Hold Ctrl or Cmd and scroll over the Viewer to zoom where the mouse points. It
+  is also faster. Choose Fit under the picture to see all of it again
+
 ## 0.7.4
 
 A timeline that shows more, and libraries that move.
