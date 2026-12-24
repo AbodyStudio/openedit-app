@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.8.0
+
+Record your voice, and choose where exports go.
+
+- Press the microphone above the timeline to record your voice from the playhead
+  while your video plays. Pick the microphone, watch the level, and stop with
+  Stop or Space. The recording lands on its own layer
+- Options: count down from 3, mute the project while recording, reduce noise and
+  echo
+- Export asks where to save the video and under which name. Tick "Always save in
+  the same folder" to be asked only once, and press Change to pick another one
+- Show file opens the folder of a finished export
+- Sound exports, still pictures and packages for other apps ask in the same way.
+  Exports by your AI go to the folder you keep, or to Downloads, OpenEdit
+  Exports
+
 ## Website 0.7.1
 
 - Says that the downloads open soon while no release is public yet, instead of
