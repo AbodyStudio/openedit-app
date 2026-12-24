@@ -120,16 +120,25 @@ if (window.OPENEDIT_DONATE) {
 	document.querySelector("[data-donate-block]").hidden = false;
 }
 
+/** Before the first release there is nothing to open, so the page says that. */
+function showSoon() {
+	for (const link of document.querySelectorAll("[data-file]")) {
+		link.removeAttribute("href");
+		link.setAttribute("aria-disabled", "true");
+	}
+	for (const note of document.querySelectorAll(".soon")) note.hidden = false;
+}
+
 // Without this answer every button still opens the releases page.
 // GitHub counts the downloads of every file, so the total needs no tracking here.
 fetch(`https://api.github.com/repos/${repo}/releases?per_page=100`)
-	.then((response) => (response.ok ? response.json() : []))
+	.then((response) => (response.ok ? response.json() : Promise.reject()))
 	.then((all) => {
 		downloads = all
 			.flatMap(({ assets }) => assets)
 			.reduce((sum, asset) => sum + asset.download_count, 0);
 		const release = all.find(({ draft, prerelease }) => !draft && !prerelease);
-		if (!release) return;
+		if (!release) return showSoon();
 		for (const link of document.querySelectorAll("[data-file]")) {
 			const asset = release.assets.find(({ name }) =>
 				FILES[link.dataset.file].test(name),

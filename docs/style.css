@@ -176,3 +176,4 @@ footer small { width: 100%; font-size: 13.5px; }
 	#trailer-sound { top: 8px; inset-inline-start: 8px; padding: 6px 13px; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } #trailer-play i { transition: none; } }
+[data-file][aria-disabled] { opacity: .5; cursor: not-allowed; }

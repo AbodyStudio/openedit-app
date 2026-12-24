@@ -1,5 +1,10 @@
 # Changelog
 
+## Website 0.7.1
+
+- Says that the downloads open soon while no release is public yet, instead of
+  opening an empty page
+
 ## 0.7.0
 
 Green screen and background removal.
