@@ -5,6 +5,19 @@
 - Says that the downloads open soon while no release is public yet, instead of
   opening an empty page
 
+## 0.7.1
+
+Fixes importing on Macs.
+
+- Fixed: on Macs before Safari 26, imported videos, pictures and sounds
+  disappeared right after the app said they were uploaded. If a system refuses
+  one way of keeping the files, the app now uses another
+- Fixed: on the same Macs, videos had no sound and MP4 files could not be
+  exported with sound
+- If a file really cannot be saved, the app now says so and why
+- MP4 export with sound also works on other systems that cannot write AAC sound
+  themselves
+
 ## 0.7.0
 
 Green screen and background removal.

@@ -64,6 +64,15 @@ Captions use Transformers.js (Apache License 2.0) and ONNX Runtime (MIT
 License). Speech models are downloaded on first use from Hugging Face:
 OpenAI Whisper, MIT License or Apache License 2.0 depending on the model.
 
+## Sound on older Macs
+
+Where the system cannot read or write the sound of a video, the app uses
+Symphonia (Mozilla Public License 2.0, https://github.com/pdeljanov/Symphonia)
+to read it, and to write it the AAC encoder of FFmpeg
+(https://ffmpeg.org/, GNU Lesser General Public License 2.1 or later), packed by
+@mediabunny/aac-encoder (Mozilla Public License 2.0). Its source and build steps
+are at https://github.com/Vanilagy/mediabunny.
+
 ## Other libraries
 
 Every other dependency is listed in `package.json`, `bun.lock`, `Cargo.toml`
