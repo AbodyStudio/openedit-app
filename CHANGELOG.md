@@ -5,6 +5,20 @@
 - Says that the downloads open soon while no release is public yet, instead of
   opening an empty page
 
+## 0.7.4
+
+A timeline that shows more, and libraries that move.
+
+- Hold Ctrl or Cmd and scroll to zoom the timeline where the mouse points. It is
+  also faster
+- Make a layer taller or shorter: drag the line under its icons on the left.
+  Double-click the line to reset it
+- Hold Alt (Option on a Mac) and scroll to change the height of all layers
+  together, or press the Compact layers button beside the zoom
+- The icons on the left always line up with their layers
+- Shapes, icons, flags and text styles move while you point at them, and word by
+  word styles play the way they do in the video
+
 ## 0.7.3
 
 Updates inside the app.
