@@ -1,11 +1,11 @@
 # Third-party notices
 
-OpenEdit is made by AbodyStudio Limited. It is built on open source work whose
+OpenEdits is made by AbodyStudio Limited. It is built on open source work whose
 licences ask for these notices to be kept.
 
 ## Editor (koughen/Editor) and OpenCut
 
-OpenEdit started from https://github.com/koughen/Editor, which is based on
+OpenEdits started from https://github.com/koughen/Editor, which is based on
 OpenCut (https://github.com/OpenCut-app/OpenCut). Both use the MIT License.
 
 ```
@@ -47,7 +47,7 @@ source).
 The elements library, the landing page and parts of the app use Font Awesome Free
 icons (CC BY 4.0, https://fontawesome.com/license/free). Brand icons are
 trademarks of their owners; showing one does not mean its owner endorses the
-video or OpenEdit.
+video or OpenEdits.
 
 ## Background removal
 

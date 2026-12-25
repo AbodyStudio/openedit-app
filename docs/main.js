@@ -76,7 +76,7 @@ for (const tab of tabs)
 	tab.addEventListener("click", () => {
 		for (const other of tabs) other.setAttribute("aria-selected", other === tab);
 		shot.src = `assets/${tab.dataset.shot}-view.webp`;
-		shot.alt = `OpenEdit: ${tab.textContent}`;
+		shot.alt = `OpenEdits: ${tab.textContent}`;
 	});
 
 // Browsers only start a video by themselves without sound. So the trailer plays

@@ -1,5 +1,5 @@
 <p align="center"><img src="docs/assets/icon.svg" width="84" alt=""></p>
-<h1 align="center">OpenEdit</h1>
+<h1 align="center">OpenEdits</h1>
 <p align="center">The free video editor Alternative to CapCut & Adobe Premiere Pro Combined.<br>
 Mac, Windows, Linux and Android. Works offline, no account, no watermark.</p>
 
@@ -9,7 +9,7 @@ Mac, Windows, Linux and Android. Works offline, no account, no watermark.</p>
 <a href="https://www.paypal.com/paypalme/abodystudio"><b>Donate</b></a>
 </p>
 
-<p align="center"><a href="docs/assets/video/openedit-trailer.mp4"><img src="media/trailer.webp" width="800" alt="Trailer preview: a road film being edited in OpenEdit. Open it for the full video with sound."></a></p>
+<p align="center"><a href="docs/assets/video/openedit-trailer.mp4"><img src="media/trailer.webp" width="800" alt="Trailer preview: a road film being edited in OpenEdits. Open it for the full video with sound."></a></p>
 
 - **Ask your own Claude or Codex** to cut, caption, animate or restyle the
   project, and watch the timeline change
@@ -66,12 +66,12 @@ warn you the first time:
 
 ## Connect your AI
 
-1. Open OpenEdit on your computer and choose **Connect AI**.
+1. Open OpenEdits on your computer and choose **Connect AI**.
 2. Turn on Claude desktop, Claude Code or Codex, then restart that app.
 3. Ask it to edit, for example: "Import ~/Videos/talk.mp4, cut the silences and
    add captions."
 
-It uses the account already signed in to that app; OpenEdit never handles the
+It uses the account already signed in to that app; OpenEdits never handles the
 login. What the AI reads (transcripts, project details and the still frames it
 asks for) goes to that AI provider. Higgsfield can be added to Claude Code or
 Codex from the same window.
@@ -92,7 +92,7 @@ Support@abodystudio.com. What changed in each version is in the
 [changelog](CHANGELOG.md).
 
 This repository holds the downloads and the website, not the source code of the
-app. OpenEdit is built on MIT-licensed work by koughen and OpenCut; see the
+app. OpenEdits is built on MIT-licensed work by koughen and OpenCut; see the
 [third-party notices](THIRD_PARTY_NOTICES.md).
 
 ---

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.1
+
+The app is now called OpenEdits, like its website openedits.app.
+
+- Your projects and settings stay as they are
+- Mac: the update opens a window once. Drag OpenEdits into Applications, then put
+  the old OpenEdit in the Bin. Later updates install by themselves again
+- Windows and Linux: the new version takes the place of the old one
+- Exports without a folder of your own go to Downloads, OpenEdits Exports
+
 ## 0.9.0
 
 Speed curves, reverse, and dropping media exactly where you want it.
