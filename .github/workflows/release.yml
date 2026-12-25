@@ -1,0 +1,26 @@
+# Publishes the installers on this temporary branch as release v0.9.0.
+name: Release
+on:
+  push:
+    branches: [release-files]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the files and publish them
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd files
+          cat OpenEdit_0.9.0_amd64.AppImage.part* > OpenEdit_0.9.0_amd64.AppImage
+          rm OpenEdit_0.9.0_amd64.AppImage.part*
+          sha256sum -c ../SHA256SUMS
+          test "$(ls | wc -l)" = 8
+          cd ..
+          gh release create v0.9.0 files/* -R "$GITHUB_REPOSITORY" --target main \
+            --title "OpenEdit 0.9.0" --notes-file notes.md --latest
