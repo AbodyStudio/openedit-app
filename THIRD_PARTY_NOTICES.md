@@ -73,6 +73,13 @@ to read it, and to write it the AAC encoder of FFmpeg
 @mediabunny/aac-encoder (Mozilla Public License 2.0). Its source and build steps
 are at https://github.com/Vanilagy/mediabunny.
 
+## MP3 files
+
+MP3 files are written by LAME (https://lame.sourceforge.io/, GNU Lesser General
+Public License 2.0 or later), packed by @mediabunny/mp3-encoder (Mozilla Public
+License 2.0). Its source and build steps are at
+https://github.com/Vanilagy/mediabunny.
+
 ## Other libraries
 
 Every other dependency is listed in `package.json`, `bun.lock`, `Cargo.toml`

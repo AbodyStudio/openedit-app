@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.9.3
+
+Sound plays reliably, and projects with only sound.
+
+- Sound could stay silent on some computers, such as Macs. Every sound now has a
+  second way to be read and a direct way to the speakers, and the output starts
+  again by itself when the system stops it
+- A file that cannot be played says so instead of staying silent
+- Export, Sound only: save the mix as MP3, M4A or WAV, all of it or a part. It is
+  chosen by itself when the timeline has only sound
+- Fade in and fade out are in the Inspector, under the volume
+- Cut silent parts: one click takes the pauses out of the whole timeline
+- Your AI can export only the sound too
+- Rare WAV files no longer come in with a wrong length
+
 ## 0.9.2
 
 Drag transitions onto the cut between two clips.
