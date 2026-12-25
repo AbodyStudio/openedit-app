@@ -1,0 +1,227 @@
+name: Installers
+
+# Builds OpenEdits for every system and publishes the release named in
+# release.json. The source code is private: it is read with the secret
+# SOURCE_READ_TOKEN, never kept in a cache or an artifact, and the logs do not
+# show it. Start it from Actions > Installers > Run workflow.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [release.json]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: installers
+
+env:
+  SOURCE: AbodyStudio/openedit
+  CLI: "@tauri-apps/cli@2"
+  NO_BUILD: '{"build":{"beforeBuildCommand":""}}'
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      version: ${{ steps.read.outputs.version }}
+      source: ${{ steps.read.outputs.source }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Look for the key
+        env:
+          KEY: ${{ secrets.SOURCE_READ_TOKEN }}
+        run: |
+          if [ -z "$KEY" ]; then
+            echo "::error::Add the secret SOURCE_READ_TOKEN first (Settings, Secrets and variables, Actions)."
+            exit 1
+          fi
+      - id: read
+        run: |
+          jq -r '"version=\(.version)\nsource=\(.source)"' release.json >> "$GITHUB_OUTPUT"
+      - name: Prepare the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ steps.read.outputs.version }}
+        run: |
+          awk -v v="## ${TAG#v}" 'index($0,"## ")==1{on=($0==v);next} on' CHANGELOG.md > notes.md
+          [ -s notes.md ] || { echo "::error::CHANGELOG.md has nothing about $TAG."; exit 1; }
+          state=$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft 2>/dev/null || true)
+          if [ "$state" = false ]; then
+            echo "::error::$TAG is public already."
+            exit 1
+          fi
+          if [ -z "$state" ]; then
+            gh release create "$TAG" -R "$GITHUB_REPOSITORY" --draft --target main \
+              --title "OpenEdits ${TAG#v}" --notes-file notes.md
+          fi
+
+  page:
+    needs: plan
+    name: Editor page
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.SOURCE }}
+          ref: ${{ needs.plan.outputs.source }}
+          token: ${{ secrets.SOURCE_READ_TOKEN }}
+          persist-credentials: false
+      - name: Build and test
+        run: |
+          npm install --global bun@1.4.5
+          rustup target add wasm32-unknown-unknown
+          script/quiet.sh "Install wasm-pack" cargo install wasm-pack --locked
+          script/quiet.sh "Sound processor" bash script/build-audio-worklet
+          script/quiet.sh "Renderer" wasm-pack build rust/wasm --target bundler --out-dir pkg
+          script/quiet.sh "Libraries" bun install
+          cd apps/web
+          ../../script/quiet.sh "Tests" bun test
+          ../../script/quiet.sh "Editor page" bun run build
+      # The same files as inside every installer.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: page
+          path: apps/web/out
+          retention-days: 1
+
+  sound:
+    needs: [plan, page]
+    name: Sound on ${{ matrix.mac }}
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-15, macos-26]
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.SOURCE }}
+          ref: ${{ needs.plan.outputs.source }}
+          token: ${{ secrets.SOURCE_READ_TOKEN }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: page
+          path: apps/web/out
+      - name: Play a WAV and an MP3
+        run: |
+          script/quiet.sh "Build the check" swiftc script/mac-sound-check/main.swift -o "$RUNNER_TEMP/check"
+          "$RUNNER_TEMP/check" "$PWD/apps/web/out" "$PWD/script/mac-sound-check"
+
+  desktop:
+    needs: [plan, page]
+    name: ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Mac Apple Silicon, runs-on: macos-latest, target: aarch64-apple-darwin }
+          - { name: Mac Intel, runs-on: macos-latest, target: x86_64-apple-darwin }
+          - { name: Linux, runs-on: ubuntu-22.04, target: x86_64-unknown-linux-gnu }
+          - { name: Windows, runs-on: windows-latest, target: x86_64-pc-windows-msvc }
+    runs-on: ${{ matrix.runs-on }}
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.SOURCE }}
+          ref: ${{ needs.plan.outputs.source }}
+          token: ${{ secrets.SOURCE_READ_TOKEN }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: page
+          path: apps/web/out
+      - name: Install Linux libraries
+        if: runner.os == 'Linux'
+        run: |
+          script/quiet.sh "Package list" sudo apt-get update
+          script/quiet.sh "Libraries" sudo apt-get install -y libwebkit2gtk-4.1-dev libgtk-3-dev \
+            libayatana-appindicator3-dev librsvg2-dev libsoup-3.0-dev patchelf
+      - name: Build
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          rustup target add "$TARGET"
+          cd apps/tauri/src-tauri
+          ../../../script/quiet.sh "Tests" cargo test
+          ../../../script/quiet.sh "Installers" npx --yes "$CLI" build --target "$TARGET" --config "$NO_BUILD"
+      - name: Upload to the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ needs.plan.outputs.version }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          shopt -s nullglob
+          cd "apps/tauri/src-tauri/target/$TARGET/release/bundle"
+          files=(dmg/*.dmg nsis/*.exe msi/*.msi deb/*.deb rpm/*.rpm appimage/*.AppImage)
+          [ "${#files[@]}" -gt 0 ] || { echo "::error::No installers were made."; exit 1; }
+          gh release upload "$TAG" "${files[@]}" -R "$GITHUB_REPOSITORY" --clobber
+
+  android:
+    needs: [plan, page]
+    name: Android
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ env.SOURCE }}
+          ref: ${{ needs.plan.outputs.source }}
+          token: ${{ secrets.SOURCE_READ_TOKEN }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: page
+          path: apps/web/out
+      - name: Build
+        run: |
+          export JAVA_HOME="$JAVA_HOME_21_X64"
+          npm install --global bun@1.4.5
+          rustup target add aarch64-linux-android armv7-linux-androideabi
+          script/quiet.sh "Android tools" "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-36" "build-tools;36.0.0" "ndk;27.3.13750724" < <(yes)
+          export NDK_HOME="$ANDROID_HOME/ndk/27.3.13750724"
+          cd apps/tauri/src-tauri
+          ../../../script/quiet.sh "App" bun tauri android build --apk \
+            --target aarch64 --target armv7 --config "$NO_BUILD"
+      - name: Upload to the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ needs.plan.outputs.version }}
+        run: |
+          file="OpenEdits_${TAG#v}_android.apk"
+          cp apps/tauri/src-tauri/gen/android/app/build/outputs/apk/universal/release/*.apk "$file"
+          gh release upload "$TAG" "$file" -R "$GITHUB_REPOSITORY" --clobber
+
+  publish:
+    needs: [plan, sound, desktop, android]
+    name: Publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Publish when every installer is there
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: v${{ needs.plan.outputs.version }}
+        run: |
+          names=$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')
+          echo "$names"
+          for ending in _aarch64.dmg _x64.dmg _x64-setup.exe _x64_en-US.msi _amd64.deb .x86_64.rpm _amd64.AppImage _android.apk; do
+            grep -qF -- "${TAG#v}" <<< "$(grep -F -- "$ending" <<< "$names")" || { echo "::error::The $ending installer is missing."; exit 1; }
+          done
+          gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --draft=false --latest
