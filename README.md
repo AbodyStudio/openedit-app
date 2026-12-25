@@ -14,6 +14,10 @@ Mac, Windows, Linux and Android. Works offline, no account, no watermark.</p>
 - **Ask your own Claude or Codex** to cut, caption, animate or restyle the
   project, and watch the timeline change
 - **Record your voice** over the video, with a countdown and a level meter
+- **Speed curves and reverse:** ready-made ramps like Hero and Bullet, or draw
+  your own on a graph. Voices keep their pitch
+- **Drag and drop:** put media anywhere on the timeline, also straight from your
+  computer. Later clips make room
 - **Cut to the beat:** the app marks the beats of your music. Clips snap to
   them, and one click fits all cuts to the beat
 - **Remove the background:** the app finds the people in your video and clears
