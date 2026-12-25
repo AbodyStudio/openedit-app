@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.9.2
+
+Drag transitions onto the cut between two clips.
+
+- Drag any transition from the Transitions panel to the place where two videos,
+  two pictures, or a video and a picture meet. Both clips light up, and a mark
+  shows the cut before you let go
+- On a clip that stands alone, it goes on the start or the end, whichever is
+  nearer. Titles and stickers work too
+- A mark on the cut shows each transition. Drag the end of its bar to make it
+  longer or shorter, or click it and press Delete
+- With no clip selected, a click on a transition puts it on the cut nearest to
+  the playhead
+
 ## 0.9.1
 
 The app is now called OpenEdits, like its website openedits.app.
