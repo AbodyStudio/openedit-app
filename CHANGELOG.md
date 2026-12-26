@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.9.4
+
+As many volume points as you like.
+
+- Double-click the volume line to add a point, anywhere and as often as you want.
+  Before, the line took no more points after the first ones
+- Drag the line between two points to raise or lower that part
+- More room on the line below normal volume, to lower a voice just a little
+- Very short changes, down to one frame, show on the timeline of long clips too
+- The volume line stays a little inside the clip, so its points are no longer half
+  hidden under the clip's name at the loudest level or at the bottom when silent
+
 ## 0.9.3
 
 Sound plays reliably, and projects with only sound.
