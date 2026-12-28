@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.9.5
+
+A cover for your video.
+
+- Cover: choose the picture people see before they play your video. It is in the
+  timeline's toolbar, in the project menu, in the Export window and on phones
+- From the video: slide along your video and take any frame
+- My picture: use your own picture, filling the cover or shown whole
+- Design: titles, stickers, templates and effects on a picture, with the normal
+  tools. The design is kept, so you can change it later
+- The cover goes inside your MP4, is saved as a picture next to it, and can also be
+  shown at the very start of the video
+- Your projects show their cover
+- Your AI can choose and design the cover too
+- Undo no longer mixes up the steps of two scenes
+
 ## 0.9.4
 
 As many volume points as you like.
