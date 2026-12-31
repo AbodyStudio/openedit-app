@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.9.6
+
+Wide videos become vertical ones, with the people still in the picture.
+
+- Auto reframe: turn a video into 9:16 for TikTok, Reels and Shorts, or 1:1, 4:5
+  or 16:9. It is in the timeline's toolbar, under Aspect ratio and on phones
+- It finds the people in every shot and follows them. Choose a still, calm or
+  quick camera. This happens on your device, also offline
+- Titles, captions, stickers and templates move and wrap to fit the new shape
+- The camera is made of normal keyframes, so you can change any moment yourself
+- One undo brings the old shape back, and you can keep it as a separate project
+- Reframe a single clip that leaves empty sides
+- Your AI can reframe too
+- Linux: exporting an MP4 no longer gets stuck with some trimmed videos
+- Linux: finding people no longer gets stuck when the app's own engine is missing
+
 ## 0.9.5
 
 A cover for your video.
