@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.9.7
+
+Claude and Codex now work inside OpenEdits.
+
+- One click on Connect AI opens a small floating bar. Choose Claude or Codex,
+  sign in on their own page, and write what you want
+- The AI edits the open project while you watch: cuts, texts, animations,
+  effects, colours, captions, sounds
+- It shows you its plan first. Approve it, or write what should be different.
+  You can also let it work without asking
+- Stop it at any time, add wishes while it works, or undo all of it at once
+- Move the bar anywhere, or close it to a small circle at the bottom right
+- If Claude Code or Codex is missing, OpenEdits can install the official one
+- The AI can look through your footage to find the best moments
+- Other services, such as Higgsfield, are only used after you allow it
+- Linux: the preview no longer shows the last change one step late
+
 ## 0.9.6
 
 Wide videos become vertical ones, with the people still in the picture.
