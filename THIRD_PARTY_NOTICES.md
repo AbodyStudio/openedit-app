@@ -80,6 +80,19 @@ Public License 2.0 or later), packed by @mediabunny/mp3-encoder (Mozilla Public
 License 2.0). Its source and build steps are at
 https://github.com/Vanilagy/mediabunny.
 
+## Illustrator files
+
+Illustrator and PDF files are read with PDF.js (Mozilla, Apache License 2.0,
+https://github.com/mozilla/pdf.js).
+
+## Videos from a link
+
+OpenEdits contains no downloader. When someone first uses "Video from a link",
+it fetches the official releases of two separate programs from their makers and
+checks them: yt-dlp (public domain; its release files include parts under other
+licences, https://github.com/yt-dlp/yt-dlp) and Deno (MIT License,
+https://github.com/denoland/deno).
+
 ## Other libraries
 
 Every other dependency is listed in `package.json`, `bun.lock`, `Cargo.toml`

@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.9.8
+
+Whole animated scenes, and Reels from long videos.
+
+- Compositions: scenes made of layers with keyframes, like in After Effects.
+  Text, shapes, drawings, videos in phones and browsers, cameras, masks, glow and
+  motion blur. Start one in Animate, or let your AI build it
+- Everything the AI animates stays editable: pick a layer on the right, drag its
+  keyframes, or change its text, colours, movement and speed
+- Bring in SVG and Illustrator files. "Animate the parts" turns SVG artwork into
+  layers that move one by one. Older .ai and all .eps files need to be saved as
+  SVG first
+- The AI now watches whole videos: every shot, how much moves, how loud it is and
+  what is said. It also watches its own result and repairs it
+- Reels from a long video: the AI picks the strongest moments and makes vertical
+  clips with the person in the picture, pauses cut out, a headline and captions.
+  Each one is a scene, and all of them can be exported together
+- Video from a link, in the Project panel on computers: get your own videos from
+  YouTube and other websites. Only use videos that are yours or that you may use
+- Four starting points in the AI bar
+
 ## 0.9.7
 
 Claude and Codex now work inside OpenEdits.
