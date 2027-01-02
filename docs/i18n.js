@@ -1,9 +1,15 @@
 // English is in the page itself. Arabic is shown right to left in Cairo.
 window.OPENEDIT_TEXT = {
 	fr: {
+		"nav.new": "Nouveau", "ed.motion": "Animation",
+		"nw.title": "Votre IA réalise maintenant toute la vidéo", "nw.lead": "Elle regarde vos images du début à la fin, construit des scènes complètes, puis regarde son propre travail et le corrige. Tout ce qui suit a été fait dans l'application.",
+		"n1.t": "Des scènes animées avec de vrais calques", "n1.p": "Textes, formes, dessins et vidéos bougent avec des images clés, comme dans After Effects, avec caméra, masques et lueurs. Importez un dessin SVG ou Illustrator et animez ses parties. Chaque calque reste modifiable.", "n1.e": "Fais une vidéo de lancement de 20 secondes pour mon appli",
+		"n2.t": "Des Reels à partir d'une longue vidéo", "n2.p": "L'IA choisit les moments les plus forts, retire les pauses, garde les personnes dans l'image et ajoute un titre et des sous-titres. Partez d'un fichier, ou du lien d'une vidéo qui vous appartient.", "n2.e": "Fais 3 Reels avec les meilleurs moments",
+		"n3.t": "Dites-le à voix haute", "n3.p": "Appuyez sur le micro et parlez. Votre voix devient du texte sur votre propre ordinateur, pour Claude comme pour Codex. Vous relisez, puis vous envoyez.", "n3.e": "Rends l'ouverture plus rapide et ajoute de la musique",
+		q6: "Puis-je faire des Reels à partir de vidéos YouTube ?", r6: "Oui, dans l'application pour ordinateur, si la vidéo est à vous ou si vous avez l'autorisation de l'utiliser. Collez le lien et l'application la récupère. YouTube n'autorise pas les téléchargements sans cette autorisation.",
 		skip: "Aller au contenu", donate: "Faire un don",
 		"nav.ask": "Demander à l'IA", "nav.editor": "L'éditeur", "nav.phone": "Téléphone", "nav.faq": "Questions", "nav.download": "Télécharger",
-		"hero.new": "Nouveau", "hero.badge": "Arrière-plan supprimé en un clic",
+		"hero.new": "Nouveau", "hero.badge": "Scènes animées, Reels et commande vocale",
 		"hero.title": "L'éditeur vidéo gratuit que votre propre IA sait utiliser",
 		"hero.lead": "Coupez, sous-titrez, animez et étalonnez vous-même, ou dites ce que vous voulez au forfait Claude ou Codex que vous avez déjà et regardez la timeline changer. Il fonctionne aussi hors ligne.",
 		"hero.intel": "Mac Intel", "hero.appimage": "Autre Linux (AppImage)", "hero.fine": "Gratuit. Sans compte ni filigrane.",
@@ -25,9 +31,15 @@ window.OPENEDIT_TEXT = {
 		"ft.by": "Créé par", "ft.clips": "Images d'exemple de la bande-annonce et des captures : Mixkit.",
 	},
 	ar: {
+		"nav.new": "الجديد", "ed.motion": "التحريك",
+		"nw.title": "ذكاؤك الاصطناعي يصنع الآن الفيديو كاملًا", "nw.lead": "يشاهد لقطاتك من البداية إلى النهاية، ويبني مشاهد كاملة، ثم يشاهد عمله بنفسه ويصلحه. كل ما تراه هنا صُنع داخل التطبيق.",
+		"n1.t": "مشاهد متحركة بطبقات حقيقية", "n1.p": "النصوص والأشكال والرسوم والفيديوهات تتحرك بإطارات مفتاحية كما في After Effects، مع كاميرا وأقنعة وتوهّج. أضف رسومك بصيغة SVG أو Illustrator وحرّك أجزاءها، وعدّل أي طبقة بعد ذلك.", "n1.e": "اصنع فيديو إطلاق لتطبيقي مدته 20 ثانية",
+		"n2.t": "ريلز من فيديو طويل واحد", "n2.p": "يختار الذكاء الاصطناعي أقوى اللحظات، ويحذف فترات الصمت، ويُبقي الأشخاص داخل الصورة، ويضيف عنوانًا ونصًا متزامنًا. ابدأ من ملف، أو من رابط فيديو تملكه.", "n2.e": "اصنع 3 ريلز من أفضل اللحظات",
+		"n3.t": "قلها بصوتك", "n3.p": "اضغط على الميكروفون وتحدّث. يتحوّل صوتك إلى نص داخل حاسوبك، مع Claude ومع Codex. اقرأه ثم أرسله.", "n3.e": "اجعل المقدمة أسرع وأضف موسيقى",
+		q6: "هل يمكنني صنع ريلز من فيديوهات يوتيوب؟", r6: "نعم، في تطبيق الحاسوب، إذا كان الفيديو لك أو لديك إذن باستخدامه. الصق الرابط فيجلبه التطبيق. لا يسمح يوتيوب بالتنزيل دون هذا الإذن.",
 		skip: "انتقل إلى المحتوى", donate: "تبرّع",
 		"nav.ask": "اطلب من ذكائك", "nav.editor": "المحرّر", "nav.phone": "الهاتف", "nav.faq": "أسئلة", "nav.download": "تنزيل",
-		"hero.new": "جديد", "hero.badge": "أزِل الخلفية دون شاشة خضراء",
+		"hero.new": "جديد", "hero.badge": "مشاهد متحركة وريلز وأوامر صوتية",
 		"hero.title": "محرّر الفيديو المجاني الذي يستطيع ذكاؤك الاصطناعي استخدامه",
 		"hero.lead": "قُصّ وأضف الترجمة والحركة وصحّح الألوان بنفسك، أو أخبر اشتراك Claude أو Codex الذي لديك بما تريد وشاهد المشروع يتغيّر أمامك. ويعمل أيضًا دون إنترنت.",
 		"hero.intel": "ماك بمعالج Intel", "hero.appimage": "لينكس آخر (AppImage)", "hero.fine": "مجاني. دون حساب ودون علامة مائية.",

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.9.10
+
+Finds the Claude and Codex you already have.
+
+- Connect now also finds Claude Code inside the Claude desktop app, and Codex
+  inside the Codex and ChatGPT apps on a Mac
+- It finds them wherever your Terminal finds them, such as with fnm, asdf or mise
+- If neither is there, the message says what is missing and why
+- New website section: animated scenes, Reels from long videos, and voice
+
 ## 0.9.9
 
 Speak to your AI instead of typing.

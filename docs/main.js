@@ -112,6 +112,20 @@ new IntersectionObserver(([entry]) => {
 	}
 }, { threshold: [0, 0.5] }).observe(video);
 
+// The small silent films play while they are seen. Who wants less movement
+// gets a picture and can start them.
+const wantsStill = matchMedia("(prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData;
+const films = new IntersectionObserver((entries) => {
+	for (const { target, isIntersecting } of entries) {
+		if (isIntersecting) target.play().catch(() => {});
+		else target.pause();
+	}
+}, { threshold: 0.25 });
+for (const film of document.querySelectorAll("[data-loop]")) {
+	if (wantsStill) film.controls = true;
+	else films.observe(film);
+}
+
 if (window.OPENEDIT_DONATE) {
 	for (const link of document.querySelectorAll("[data-donate]")) {
 		link.href = window.OPENEDIT_DONATE;
