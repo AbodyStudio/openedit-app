@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.9.9
+
+Speak to your AI instead of typing.
+
+- A microphone in the AI bar: say what you want, press Done, read the text and
+  send it. It works for Claude and Codex, and while the AI is working
+- Your voice stays on this device and costs nothing. The first time, a speech
+  model is downloaded
+- The language is recognised by itself, or choose it under Voice language in the
+  menu of the bar
+- Arabic can now be chosen for captions and for editing by words
+
 ## 0.9.8
 
 Whole animated scenes, and Reels from long videos.
